@@ -57,38 +57,39 @@ function playRound (computerSelection ,humanSelection) {
     if (computerSelection === humanSelection) {
         console.log("Draw!");
         roundResult.textContent=`Draw!`;
-        round++;
+
     } else if (humanSelection==="rock" && computerSelection==="paper") {
         console.log("You Lose! Paper beats Rock");
         roundResult.textContent=`You Lose! Paper beats Rock`;
         computerScore++;
-        round++;
+        
     } else if (humanSelection==="rock" && computerSelection==="scissors") {
         console.log("You Win! Rock beats Scissors");
         roundResult.textContent=`You Win! Rock beats Scissors`;
         humanScore++;
-        round++;
+        
     } else if (humanSelection==="paper" && computerSelection==="rock") {
         console.log("You Win! Paper beats Rock");
         roundResult.textContent=`You Win! Paper beats Rock`;
         humanScore++;
-        round++;
+        
     } else if (humanSelection==="paper" && computerSelection==="scissors") {
         console.log("You Lose! Scissors beats paper");
         roundResult.textContent=`You Lose! Scissors beats paper`;
         computerScore++;
-        round++;
+        
     } else if (humanSelection==="scissors" && computerSelection==="rock") {
         console.log("You Lose! Rock beats Scissors");
         roundResult.textContent=`You Lose! Rock beats Scissors`;
         computerScore++;
-        round++;
+        
     } else if (humanSelection==="scissors" && computerSelection==="paper") {
         console.log("You Win! Scissors beats Paper");
         roundResult.textContent=`You Win! Scissors beats Paper`;
         humanScore++;
-        round++;
-    }
+    } 
+    
+    round++;
 
     if (round===5) {
         finishGame();
