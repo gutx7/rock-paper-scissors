@@ -11,14 +11,15 @@ let humanScore = 0;
 let computerScore = 0;
 let round = 0;
 
-displayScoresAndRound();
+
 
 function playGame () {
+
+    displayScoresAndRound();
     
     handleHumanChoice(rock,"rock");
     handleHumanChoice(paper,"paper");
     handleHumanChoice(scissors,"scissors");
-
 }
 
 playGame();
@@ -44,15 +45,15 @@ function displayScoresAndRound () {
 function handleHumanChoice (choiceVar,choiceString) {
     choiceVar.addEventListener("click", () => {
         playRound(getComputerChoice(),choiceString);
-        
-        
     })
 }
 
 function playRound (computerSelection ,humanSelection) {
 
     gameResultDisplay.textContent="";
+
     
+
     if (computerSelection === humanSelection) {
         console.log("Draw!");
         roundResult.textContent=`Draw!`;
@@ -89,10 +90,22 @@ function playRound (computerSelection ,humanSelection) {
         round++;
     }
 
-    displayScoresAndRound();
+    if (round===5) {
+        finishGame();
+        displayScoresAndRound();
 
-    if (round === 5) {
-        if (humanScore === computerScore) {
+        round=0;
+        computerScore=0;
+        humanScore=0;
+
+        return;
+    }
+        
+    displayScoresAndRound();
+}
+
+function finishGame () {
+    if (humanScore === computerScore) {
             console.log(`Tie!\nYour score:${humanScore}\nThe computer's score:${computerScore}`);
             gameResultDisplay.textContent = `Tie! Your score:${humanScore} The computer's score:${computerScore}`;
         } else if (humanScore > computerScore) {
@@ -102,8 +115,4 @@ function playRound (computerSelection ,humanSelection) {
             console.log(`You Lost!\nYour score:${humanScore}\nThe computer's score:${computerScore}`);
             gameResultDisplay.textContent = `You Lost! Your score:${humanScore} The computer's score:${computerScore}`;
         }
-        round = 0;
-        computerScore = 0;
-        humanScore = 0;
-    }
-}   
+}
