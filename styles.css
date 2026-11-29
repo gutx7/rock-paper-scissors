@@ -8,12 +8,11 @@ button {
     background-color: #0A174E;
     border-style: hidden;
     color: #F5D042;
-    height: 60px;
-    padding: 20px 50px 55px 50px;
-    width: 300px;
+    padding: 16px 32px;
+    width: 100%;
+    max-width: 300px;
     font-size: 30px;
     justify-content: center;
-    margin: 0px 50px;
     font-family: "Instrument Serif", serif;
     font-weight: 800;
 }
@@ -27,6 +26,8 @@ button:hover {
     justify-content: center;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
 .big-words {
@@ -38,7 +39,7 @@ button:hover {
 #round-result {
     color: #0A174E;
     font-size: 50px;
-    margin-left: 210px;
+    text-align: center;
 }
 
 #scores {
@@ -50,7 +51,5 @@ button:hover {
 .scores{
     color: #0A174E;
     font-size: 25px;
-    display: flex;
-    justify-content: space-between;
     margin: 0px 10px 0px 10px;
 }
